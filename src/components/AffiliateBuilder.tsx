@@ -1,0 +1,13 @@
+import { useState } from 'react';
+import { platforms } from '../data/templates';
+import { generateAffiliateContent } from '../services/aiService';
+import type { AffiliateInput } from '../types';
+import { OutputBox, Section } from './ui';
+
+export default function AffiliateBuilder() {
+  const [form, setForm] = useState<AffiliateInput>({ productName: 'Lampu LED meja belajar', price: 'Rp89.000', advantages: 'cahaya 3 mode, hemat listrik, desain minimalis', solvedProblem: 'mata cepat lelah saat belajar malam', buyer: 'pelajar dan pekerja WFH', affiliateLink: 'https://contoh.link/affiliate', platform: 'TikTok Affiliate' });
+  const [out, setOut] = useState('Output affiliate akan muncul di sini.');
+  const set = <K extends keyof AffiliateInput>(k: K, v: AffiliateInput[K]) => setForm({ ...form, [k]: v });
+  const run = () => { const a = generateAffiliateContent(form); setOut(`Ide video review:\n${a.reviewIdeas.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\nScript video affiliate:\n${a.script}\n\nCaption jualan:\n${a.salesCaption}\n\nCTA:\n${a.cta}\n\nBullet benefit:\n${a.benefits.map((x) => `• ${x}`).join('\n')}\n\nJudul konten:\n${a.titles.map((x) => `• ${x}`).join('\n')}\n\nOverlay video:\n${a.overlays.map((x) => `• ${x}`).join('\n')}\n\nDisclaimer:\n${a.disclaimer}`); };
+  return <Section title="Affiliate Product Content Builder" subtitle="Materi lengkap promosi produk affiliate plus compliance disclaimer."><div className="grid gap-5 xl:grid-cols-[1fr_1.2fr]"><div className="card grid gap-3 md:grid-cols-2"><input className="field" value={form.productName} onChange={(e) => set('productName', e.target.value)} placeholder="Nama produk"/><input className="field" value={form.price} onChange={(e) => set('price', e.target.value)} placeholder="Harga"/><textarea className="field md:col-span-2" value={form.advantages} onChange={(e) => set('advantages', e.target.value)} placeholder="Keunggulan produk, pisahkan koma"/><input className="field" value={form.solvedProblem} onChange={(e) => set('solvedProblem', e.target.value)} placeholder="Masalah yang diselesaikan"/><input className="field" value={form.buyer} onChange={(e) => set('buyer', e.target.value)} placeholder="Target pembeli"/><input className="field md:col-span-2" value={form.affiliateLink} onChange={(e) => set('affiliateLink', e.target.value)} placeholder="Link affiliate"/><select className="field md:col-span-2" value={form.platform} onChange={(e) => set('platform', e.target.value as AffiliateInput['platform'])}>{platforms.map((p) => <option key={p}>{p}</option>)}</select><button className="btn md:col-span-2" onClick={run}>Generate Affiliate Content</button></div><OutputBox title="Output Affiliate" content={out} /></div></Section>;
+}
