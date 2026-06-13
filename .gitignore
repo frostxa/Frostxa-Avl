@@ -1,0 +1,7 @@
+node_modules/
+dist/
+server/output/
+server/tmp/
+.env
+.DS_Store
+*.tsbuildinfo

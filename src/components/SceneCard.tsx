@@ -1,0 +1,5 @@
+import type { VideoScene } from '../types/video';
+
+export default function SceneCard({ scene, onChange }: { scene: VideoScene; onChange: (scene: VideoScene) => void }) {
+  return <div className="rounded-2xl border border-white/10 bg-white/5 p-4"><div className="mb-3 flex justify-between"><b>Scene {scene.sceneNumber}</b><span className="badge">{scene.duration}s</span></div><label><span className="label">Narasi</span><textarea className="field" rows={2} value={scene.narration} onChange={(e) => onChange({ ...scene, narration: e.target.value })}/></label><label><span className="label">Overlay</span><input className="field" value={scene.overlayText} onChange={(e) => onChange({ ...scene, overlayText: e.target.value })}/></label><label><span className="label">Keyword footage</span><input className="field" value={scene.stockSearchKeywords.join(', ')} onChange={(e) => onChange({ ...scene, stockSearchKeywords: e.target.value.split(',').map((x) => x.trim()) })}/></label><p className="mt-3 text-xs text-slate-400"><b>Continuity:</b> {scene.continuityNote}</p></div>;
+}
